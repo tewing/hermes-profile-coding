@@ -1,0 +1,12 @@
+model:
+  base_url: https://ollama.com/v1
+  default: glm-5.3-flash:cloud
+  provider: custom
+agent:
+  reasoning_effort: medium
+memory:
+  provider: hindsight
+plugins:
+  enabled:
+    - hindsight
+  disabled: []

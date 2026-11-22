@@ -1,0 +1,36 @@
+name: coding
+version: 0.1.0
+description: "Coding assistant. Reads, writes and runs code in its workspace, keeps changes small and verified, and remembers project context through Hindsight."
+hermes_requires: ">=0.23.0"
+author: "tewing"
+license: "MIT"
+
+env_requires:
+  - name: OLLAMA_API_KEY
+    description: "Ollama Cloud key for the default model (glm-5.3-flash:cloud via the custom provider in config.yaml)."
+    required: true
+  - name: HINDSIGHT_MODE
+    description: "Hindsight mode, e.g. local_external for a self-hosted server."
+    required: false
+    default: ""
+  - name: HINDSIGHT_API_URL
+    description: "Hindsight server URL (shared long-term memory)."
+    required: false
+    default: ""
+  - name: HINDSIGHT_BANK_ID
+    description: "Hindsight memory bank shared with the deployment's other profiles."
+    required: false
+    default: ""
+  - name: HINDSIGHT_API_KEY
+    description: "Hindsight tenant API key, if the server requires one."
+    required: false
+    default: ""
+
+# Plugins can't ship in a distribution: Hermes installs hindsight
+# (memory.provider) on the profile's first start while security.allow_lazy_installs
+# is on, or the deployment installs it.
+distribution_owned:
+  - SOUL.md
+  - config.yaml
+  - profile.yaml
+  - distribution.yaml
