@@ -1,5 +1,5 @@
 name: coding
-version: 0.1.0
+version: 0.1.1
 description: "Coding assistant. Reads, writes and runs code in its workspace, keeps changes small and verified, and remembers project context through Hindsight."
 hermes_requires: ">=0.23.0"
 author: "tewing"
